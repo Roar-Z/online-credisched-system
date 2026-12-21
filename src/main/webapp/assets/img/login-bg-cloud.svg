@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="planeA" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#EDF0F6" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="planeB" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#E9EDF4"/>
+      <stop offset="1" stop-color="#F6F8FB"/>
+    </linearGradient>
+    <linearGradient id="planeC" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#E3E8F1"/>
+      <stop offset="1" stop-color="#F7F9FC" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="glass1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E3ECF7" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#EDF2F9" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="glass2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C3D5EC" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#E3ECF7" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#F4F8FC" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="glass3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FA9CE" stop-opacity=".7"/>
+      <stop offset=".6" stop-color="#C6D8EC" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#EEF3FA" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".2"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="softer" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+  </defs>
+
+  <!-- 底色 -->
+  <rect width="1600" height="900" fill="#F2F4F8"/>
+
+  <!-- 斜切大平面（像腾讯云背景里那些浅灰白色板材） -->
+  <path d="M-120 920 L640 -60 L1210 -60 L450 920 Z" fill="url(#planeA)"/>
+  <path d="M150 920 L910 -60 L1050 -60 L290 920 Z" fill="url(#planeB)" opacity=".85"/>
+  <path d="M1010 920 L1560 60 L1860 120 L1860 920 Z" fill="url(#planeC)" opacity=".8"/>
+  <path d="M-60 420 L1720 -40 L1720 40 L-60 520 Z" fill="#FFFFFF" opacity=".55"/>
+
+  <!-- 细白斜线 -->
+  <g stroke="#FFFFFF" stroke-width="1.2" opacity=".7" fill="none">
+    <path d="M-60 620 L900 -40"/>
+    <path d="M420 940 L1440 40"/>
+    <path d="M-60 200 L300 -60"/>
+  </g>
+
+  <!-- 玻璃块组（左侧偏下，压在文字下方，不挡正文） -->
+  <g transform="translate(-96,10)" opacity=".92">
+  <!-- 落影 -->
+  <ellipse cx="330" cy="852" rx="300" ry="46" fill="#DCE4EE" opacity=".55" filter="url(#soft)"/>
+  <ellipse cx="470" cy="836" rx="180" ry="26" fill="#CBD8E8" opacity=".35" filter="url(#softer)"/>
+
+  <!-- 远块 -->
+  <path d="M486 500 L586 500 L512 846 L412 846 Z" fill="url(#glass1)" opacity=".55"/>
+  <path d="M486 500 L586 500 L584 512 L484 512 Z" fill="#FFFFFF" opacity=".75"/>
+  <path d="M486 500 L412 846" stroke="url(#edge)" stroke-width="1.2" fill="none"/>
+
+  <!-- 中块 -->
+  <path d="M352 596 L486 596 L408 854 L274 854 Z" fill="url(#glass2)" opacity=".8"/>
+  <path d="M352 596 L486 596 L483 610 L349 610 Z" fill="#FFFFFF" opacity=".8"/>
+  <path d="M352 596 L274 854" stroke="url(#edge)" stroke-width="1.2" fill="none"/>
+
+  <!-- 近块 -->
+  <path d="M212 664 L372 664 L300 872 L140 872 Z" fill="url(#glass3)" opacity=".75"/>
+  <path d="M212 664 L372 664 L368 680 L208 680 Z" fill="#FFFFFF" opacity=".85"/>
+  <path d="M212 664 L140 872" stroke="url(#edge)" stroke-width="1.4" fill="none"/>
+
+  <!-- 小块（漂浮） -->
+  <path d="M618 700 L672 700 L640 830 L586 830 Z" fill="url(#glass1)" opacity=".5"/>
+  <path d="M618 700 L586 830" stroke="#FFFFFF" stroke-width="1" opacity=".7" fill="none"/>
+
+  <!-- 高光斜线 -->
+  <path d="M140 872 L300 872" stroke="#FFFFFF" stroke-width="1" opacity=".5"/>
+  <path d="M274 854 L408 854" stroke="#FFFFFF" stroke-width="1" opacity=".45"/>
+  </g>
+</svg>
