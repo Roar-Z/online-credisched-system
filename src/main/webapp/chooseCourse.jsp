@@ -391,6 +391,11 @@
         if (sel) { sel.addEventListener('change', submitFilter); }
     });
     if (kw) {
+        kw.addEventListener('compositionstart', function () { composing = true; });
+        kw.addEventListener('compositionend', function () {
+            composing = false;
+            if (kw.value.trim() === '') { submitFilter(); }
+        });
         kw.addEventListener('input', function () {
             if (composing) { return; }
             if (kw.value.trim() === '') { submitFilter(); }  // 仅清空时自动刷新
