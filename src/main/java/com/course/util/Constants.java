@@ -53,9 +53,26 @@ public final class Constants {
         return s.length() > 50 ? s.substring(0, 50) : s;
     }
 
-    /** 课程编号去空白后转大写 */
+    /**
+     * 课程编号规范化：全角转半角、去掉字母数字以外的符号、统一转大写。
+     * 例如 "cs-0007"、"CS0007·"、"ｃｓ０００７" 都归一为 "CS0007"。
+     * 这样大小写、特殊符号都不影响格式校验与查重（cs0007 与 CS0007 视为同一门课）。
+     */
     public static String normalizeCourseId(String raw) {
-        return raw == null ? "" : raw.trim().toUpperCase();
+        if (raw == null) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder(raw.length());
+        for (int i = 0; i < raw.length(); i++) {
+            char ch = raw.charAt(i);
+            if (ch >= '\uFF01' && ch <= '\uFF5E') {
+                ch = (char) (ch - 0xFEE0); // 全角转半角
+            }
+            if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9')) {
+                sb.append(Character.toUpperCase(ch));
+            }
+        }
+        return sb.toString();
     }
 
     /** Session 中保存当前登录用户的键 */
