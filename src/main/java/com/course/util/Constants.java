@@ -18,9 +18,39 @@ public final class Constants {
         return ROLE_TEACHER.equals(role) || ROLE_ADMIN.equals(role);
     }
 
-    /** 搜索关键词简单去空白 */
+    /**
+     * 搜索关键词清洗：全角转半角、压缩空白、去掉首尾常见标点。
+     * 用户在中文输入法下常误带“·、’、，”等符号，例如“设计·”，
+     * 清洗后再做 LIKE 查询，避免因为尾随标点导致搜不到。
+     */
     public static String cleanKeyword(String raw) {
-        return raw == null ? "" : raw.trim();
+        if (raw == null) {
+            return "";
+        }
+        String s = raw.trim();
+        StringBuilder sb = new StringBuilder(s.length());
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch == '\u3000') {
+                ch = ' ';
+            } else if (ch >= '\uFF01' && ch <= '\uFF5E') {
+                ch = (char) (ch - 0xFEE0);
+            }
+            sb.append(ch);
+        }
+        s = sb.toString().replaceAll("\\s+", " ").trim();
+
+        String punct = "\"'`‘’“”·,，.。、;；:：!！?？()（）[]【】{}<>《》/\\\\|~`@#$%^&*+=_-—";
+        int start = 0;
+        int end = s.length();
+        while (start < end && punct.indexOf(s.charAt(start)) >= 0) {
+            start++;
+        }
+        while (end > start && punct.indexOf(s.charAt(end - 1)) >= 0) {
+            end--;
+        }
+        s = s.substring(start, end).trim();
+        return s.length() > 50 ? s.substring(0, 50) : s;
     }
 
     /** 课程编号去空白后转大写 */
