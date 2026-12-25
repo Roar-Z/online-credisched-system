@@ -65,7 +65,7 @@ a:hover { text-decoration: underline; }
     border-bottom: 1px solid var(--line);
     height: 58px;
     /* 顶部导航吸顶：整页滚动时始终固定在视口顶部；层级高于页面内容、低于弹窗遮罩 */
-    position: relative;
+    position: sticky;
     top: 0;
     z-index: 50;
 }
