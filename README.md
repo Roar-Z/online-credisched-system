@@ -105,11 +105,13 @@ online-course-selection/
 
 ## 四、前置条件
 
-1. 打开 `src/main/resources/db.properties`，把 `jdbc.password` 改成自己机器的 MySQL 密码。
-2. IDEA 里 File → Open，选 `pom.xml`，当 Maven 项目打开。
+1. 打开 `src/main/resources/db.properties`，把 `jdbc.password` 改成自己机器的 MySQL 密码，再按第三章的顺序导入 SQL 脚本。
+2. IDEA 里 File → Open，选 `online-course-selection` 这一层（能看到 `pom.xml`），当 Maven 项目打开。
 3. Project Structure → Project，SDK 选 JDK 1.8，language level 选 8。
-4. Run → Edit Configurations → Tomcat Server → Local，Application server 选 Tomcat 9，JRE 选 JDK 1.8；Deployment 里加 `online-course-selection:war exploded`，Application context 填 `/online-course-selection`。
-5. 点运行，浏览器打开 `http://localhost:8080/online-course-selection/`，会跳到登录页。
+4. 右侧 Maven 面板点 Reload All Maven Projects，再双击 Lifecycle → package，生成 `target` 目录（首次需要联网下载依赖）。仓库里不带 `target`，这一步不能跳。
+5. File → Project Structure → Artifacts，点 `+` → Web Application: Exploded → From Modules，选中 `online-course-selection`，建出 `online-course-selection:war exploded` 工件。仓库没带现成的工件定义，所以要手动建一次。
+6. Run → Edit Configurations → Tomcat Server → Local，Application server 选 Tomcat 9，JRE 选 JDK 1.8；Deployment 里加 `online-course-selection:war exploded`，Application context 填 `/online-course-selection`。
+7. 点运行，浏览器打开 `http://localhost:8080/online-course-selection/`，会跳到登录页。
 
 演示账号：
 
