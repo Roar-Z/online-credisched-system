@@ -1,0 +1,1 @@
+解压到任意路径都行，但 IDEA 必须打开 online-course-selection 这一层（能看到 pom.xml），右侧 Maven 先 Reload 再执行 package，生成 target 后再配置 Tomcat 运行。
